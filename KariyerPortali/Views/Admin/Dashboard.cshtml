@@ -1,0 +1,84 @@
+@model IEnumerable<KariyerPortali.Models.JobListing>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div style="background: var(--secondary); padding: 80px 0 60px; color: white;">
+    <div class="container">
+        <h1 class="fw-900 mb-2 display-5">Sistem Yönetimi</h1>
+        <p class="opacity-60 lead">Yeni eklenen ilanları onaylayabilir veya yönetebilirsiniz.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="job-card text-center py-4 bg-primary text-white">
+                <h3 class="fw-900 mb-0">@ViewBag.TotalJobs</h3>
+                <p class="small text-uppercase fw-bold opacity-75 mb-0">Toplam İlan</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="job-card text-center py-4 bg-info text-white">
+                <h3 class="fw-900 mb-0">@ViewBag.TotalApplications</h3>
+                <p class="small text-uppercase fw-bold opacity-75 mb-0">Toplam Başvuru</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="job-card text-center py-4 bg-dark text-white">
+                <h3 class="fw-900 mb-0">@ViewBag.TotalCompanies</h3>
+                <p class="small text-uppercase fw-bold opacity-75 mb-0">Kayıtlı Şirket</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="job-card p-0 overflow-hidden">
+        <div class="p-4 border-bottom bg-light">
+            <h5 class="fw-bold mb-0">Onay Bekleyen İlanlar</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4 py-3 text-muted small fw-bold text-uppercase">İlan Başlığı</th>
+                        <th class="py-3 text-muted small fw-bold text-uppercase">Şirket</th>
+                        <th class="py-3 text-muted small fw-bold text-uppercase">Tarih</th>
+                        <th class="pe-4 py-3 text-muted small fw-bold text-uppercase text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+                                <i class="fas fa-check-circle fa-3x text-success mb-3 opacity-20"></i>
+                                <p class="text-muted">Onay bekleyen ilan bulunmuyor.</p>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 py-4">
+                                <div class="fw-bold">@item.Title</div>
+                                <div class="small text-muted">@item.Location</div>
+                            </td>
+                            <td class="fw-600 text-primary">@item.Company?.Name</td>
+                            <td class="small text-muted">@item.CreatedDate.ToShortDateString()</td>
+                            <td class="pe-4 text-end">
+                                <form asp-action="ApproveJob" method="post" style="display:inline">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-success btn-sm rounded-pill px-3 me-2">Onayla</button>
+                                </form>
+                                <form asp-action="DeleteJob" method="post" style="display:inline">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

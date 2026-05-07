@@ -1,0 +1,111 @@
+@model IEnumerable<KariyerPortali.Models.JobApplication>
+@{
+    ViewData["Title"] = "Başvuru Yönetim Paneli";
+}
+
+<div style="background: var(--secondary); padding: 80px 0 60px; color: white;">
+    <div class="container">
+        <h1 class="fw-900 mb-2 display-5 text-info">Başvuru Yönetim Paneli</h1>
+        <p class="opacity-60 lead">Gelen tüm başvuruları buradan inceleyebilir ve sonuçlandırabilirsiniz.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="job-card p-0 overflow-hidden shadow-lg border-0 rounded-4">
+        <div class="p-4 border-bottom d-flex justify-content-between align-items-center bg-white">
+            <h5 class="fw-bold mb-0 text-dark">Gelen Aday Listesi</h5>
+            <span class="badge bg-primary rounded-pill px-3 py-2">@Model.Count() Toplam Başvuru</span>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 bg-white">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-3 text-muted small fw-bold text-uppercase">Aday Bilgileri</th>
+                        <th class="py-3 text-muted small fw-bold text-uppercase">Şehir</th>
+                        <th class="py-3 text-muted small fw-bold text-uppercase">Başvurulan Pozisyon</th>
+                        <th class="py-3 text-muted small fw-bold text-uppercase">Durum</th>
+                        <th class="pe-4 py-3 text-muted small fw-bold text-uppercase text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <i class="fas fa-users-slash fa-3x text-muted mb-3 opacity-20"></i>
+                                <p class="text-muted">Henüz bir başvuru yapılmamış.</p>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var app in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 py-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="company-logo-circle me-3" style="width: 45px; height: 45px; font-size: 1rem; background:#f0f7ff; color:#6366f1;">
+                                        @(app.User?.FullName?.Substring(0,1).ToUpper() ?? "U")
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size:1.05rem">@app.User?.FullName</div>
+                                        <div class="small text-muted">@app.User?.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="fw-600 text-dark small">
+                                <i class="fas fa-location-dot text-primary me-1 opacity-50"></i> @(app.User?.City ?? "Belirtilmemiş")
+                            </td>
+                            <td>
+                                <div class="fw-700 text-dark">@app.JobListing?.Title</div>
+                                <div class="small text-muted">@app.JobListing?.Company?.Name</div>
+                            </td>
+                            <td>
+                                @if (app.Status == "Kabul Edildi") { <span class="badge bg-success rounded-pill px-3 py-2">Kabul Edildi</span> }
+                                else if (app.Status == "Reddedildi") { <span class="badge bg-danger rounded-pill px-3 py-2">Reddedildi</span> }
+                                else if (app.Status == "Beklemede") { <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Beklemede</span> }
+                                else { <span class="badge bg-secondary rounded-pill px-3 py-2">@app.Status</span> }
+                            </td>
+                            <td class="pe-4 text-end">
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm rounded-pill px-4 fw-bold border shadow-sm" type="button" data-bs-toggle="dropdown">
+                                        Karar Ver <i class="fas fa-chevron-down ms-2 small"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-2xl border-0 rounded-4 p-2">
+                                        <li>
+                                            <form asp-action="UpdateApplicationStatus" method="post">
+                                                <input type="hidden" name="id" value="@app.Id" />
+                                                <input type="hidden" name="status" value="Kabul Edildi" />
+                                                <button type="submit" class="dropdown-item py-2 text-success rounded-3"><i class="fas fa-check-circle me-2"></i> Kabul Et</button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="UpdateApplicationStatus" method="post">
+                                                <input type="hidden" name="id" value="@app.Id" />
+                                                <input type="hidden" name="status" value="Reddedildi" />
+                                                <button type="submit" class="dropdown-item py-2 text-danger rounded-3"><i class="fas fa-times-circle me-2"></i> Reddet</button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="UpdateApplicationStatus" method="post">
+                                                <input type="hidden" name="id" value="@app.Id" />
+                                                <input type="hidden" name="status" value="Beklemede" />
+                                                <button type="submit" class="dropdown-item py-2 text-warning rounded-3"><i class="fas fa-clock me-2"></i> Beklemeye Al</button>
+                                            </form>
+                                        </li>
+                                        <li><hr class="dropdown-divider opacity-5"></li>
+                                        <li>
+                                            <form asp-action="DeleteApplication" method="post">
+                                                <input type="hidden" name="id" value="@app.Id" />
+                                                <button type="submit" class="dropdown-item py-2 text-muted rounded-3 small" onclick="return confirm('Silmek istediğine emin misin?')"><i class="fas fa-trash me-2"></i> Sil</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

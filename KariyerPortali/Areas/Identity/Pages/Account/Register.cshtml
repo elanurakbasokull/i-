@@ -1,0 +1,90 @@
+@page
+@model KariyerPortali.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="min-vh-100 d-flex align-items-center py-5" style="background: linear-gradient(135deg, #0a1628 0%, #1d3461 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="text-center mb-4">
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+                        <span style="font-size:1.8rem;font-weight:900;color:#fff">
+                            <i class="fas fa-briefcase me-2" style="color:#4f8ef7"></i>Kariyer<span style="color:#4f8ef7">Portalı</span>
+                        </span>
+                    </a>
+                    <p class="text-white opacity-50 mt-2 small">Yeni iş arayan hesabı oluşturun</p>
+                </div>
+
+                <div class="form-card" style="background:#fff; border-radius:24px; padding:40px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);">
+                    <h4 class="fw-800 mb-1" style="color:#0a1628">Hesap Oluştur</h4>
+                    <p class="text-muted small mb-4">Lütfen bilgilerinizi eksiksiz doldurun</p>
+
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger small"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Input.FullName" class="form-label fw-600 small" style="color:#1e2a45">Ad Soyad</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
+                                    <input asp-for="Input.FullName" class="form-control border-start-0" placeholder="Adınız Soyadınız" style="border-left:none" />
+                                </div>
+                                <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Input.City" class="form-label fw-600 small" style="color:#1e2a45">Şehir</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-location-dot text-muted"></i></span>
+                                    <input asp-for="Input.City" class="form-control border-start-0" placeholder="Örn: İstanbul" style="border-left:none" />
+                                </div>
+                                <span asp-validation-for="Input.City" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email" class="form-label fw-600 small" style="color:#1e2a45">E-posta Adresi</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+                                <input asp-for="Input.Email" class="form-control border-start-0" placeholder="ornek@email.com" style="border-left:none" />
+                            </div>
+                            <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password" class="form-label fw-600 small" style="color:#1e2a45">Şifre</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                                <input asp-for="Input.Password" class="form-control border-start-0" placeholder="En az 4 karakter" style="border-left:none" />
+                            </div>
+                            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Input.ConfirmPassword" class="form-label fw-600 small" style="color:#1e2a45">Şifre Tekrar</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                                <input asp-for="Input.ConfirmPassword" class="form-control border-start-0" placeholder="Şifrenizi tekrar girin" style="border-left:none" />
+                            </div>
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-700 rounded-3 mb-3" style="background:#6366f1; border:none;">
+                            <i class="fas fa-user-plus me-2"></i>Kayıt Ol
+                        </button>
+
+                        <div class="text-center small text-muted">
+                            Zaten hesabınız var mı?
+                            <a asp-page="./Login" class="text-primary fw-600 text-decoration-none">Giriş Yap</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

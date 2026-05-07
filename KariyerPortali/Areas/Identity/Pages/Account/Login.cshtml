@@ -1,0 +1,70 @@
+@page
+@model KariyerPortali.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="min-vh-100 d-flex align-items-center py-5" style="background: linear-gradient(135deg, #0a1628 0%, #1d3461 100%);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="text-center mb-4">
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+                        <span style="font-size:1.8rem;font-weight:900;color:#fff">
+                            <i class="fas fa-briefcase me-2" style="color:#4f8ef7"></i>Kariyer<span style="color:#4f8ef7">Portalı</span>
+                        </span>
+                    </a>
+                    <p class="text-white opacity-50 mt-2 small">Hesabınıza giriş yapın</p>
+                </div>
+
+                <div class="form-card" style="background:#fff; border-radius:24px; padding:40px; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);">
+                    <h4 class="fw-800 mb-1" style="color:#0a1628">Hoş Geldiniz</h4>
+                    <p class="text-muted small mb-4">Lütfen giriş bilgilerinizi yazın</p>
+
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Input.Email" class="form-label fw-600 small" style="color:#1e2a45">E-posta</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+                                <input asp-for="Input.Email" class="form-control border-start-0" placeholder="admin@kariyer.com" style="border-left:none" />
+                            </div>
+                            <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Input.Password" class="form-label fw-600 small" style="color:#1e2a45">Şifre</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                                <input asp-for="Input.Password" class="form-control border-start-0" placeholder="••••" style="border-left:none" />
+                            </div>
+                            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-700 rounded-3 mb-3" style="background:#6366f1; border:none;">
+                            <i class="fas fa-right-to-bracket me-2"></i>Giriş Yap
+                        </button>
+
+                        <!-- PATRON BILGISI -->
+                        <div class="text-center mb-3">
+                            <div class="p-2 bg-light rounded-3 small border border-info border-opacity-25" style="color:#0a1628">
+                                <i class="fas fa-info-circle text-info me-1"></i> 
+                                <strong>Patron Girişi:</strong> admin@kariyer.com | <strong>Şifre:</strong> 1234
+                            </div>
+                        </div>
+
+                        <div class="text-center small text-muted">
+                            Hesabınız yok mu?
+                            <a asp-page="./Register" class="text-primary fw-600 text-decoration-none">Ücretsiz Kaydol</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

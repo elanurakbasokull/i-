@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Identity
+@using KariyerPortali.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-center">
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="me-2" style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);">
+                @(user?.FullName?.Substring(0,1).ToUpper() ?? "U")
+            </div>
+            <span class="text-white fw-600">@user?.FullName</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 mt-3 p-2" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item rounded-3 py-2" asp-area="Identity" asp-page="/Account/Manage/Index"><i class="fas fa-user-circle me-2 opacity-50"></i> Profilim</a></li>
+            <li><hr class="dropdown-divider opacity-5"></li>
+            <li>
+                <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button type="submit" class="dropdown-item rounded-3 py-2 text-danger"><i class="fas fa-power-off me-2 opacity-50"></i> Çıkış Yap</button>
+                </form>
+            </li>
+        </ul>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="btn btn-outline-premium me-lg-3" asp-area="Identity" asp-page="/Account/Login">Giriş Yap</a>
+    </li>
+    <li class="nav-item mt-3 mt-lg-0">
+        <a class="btn btn-premium" asp-area="Identity" asp-page="/Account/Register">Kayıt Ol</a>
+    </li>
+}
+</ul>

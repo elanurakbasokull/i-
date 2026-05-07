@@ -1,0 +1,125 @@
+@model IEnumerable<KariyerPortali.Models.JobListing>
+@{
+    ViewData["Title"] = "İş İlanları";
+}
+
+<form method="get" action="/Jobs" id="filterForm">
+    <div style="background: var(--secondary); padding: 80px 0 60px; color: white;">
+        <div class="container">
+            <h1 class="fw-900 mb-2 display-5">Fırsatları Yakala</h1>
+            <p class="opacity-60 lead">Binlerce ilan arasından kariyerine en uygun olanı hemen bul.</p>
+            
+            <div class="mt-5">
+                <div class="search-bar-wrapper shadow-2xl">
+                    <i class="fas fa-briefcase ms-4 text-muted"></i>
+                    <input type="text" name="searchString" class="form-control" value="@ViewBag.SearchString" placeholder="Pozisyon, yetenek veya şirket...">
+                    <button type="submit" class="btn btn-premium btn-lg ms-2 me-2 px-5">Aramayı Başlat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- MODERN SIDEBAR FILTERS -->
+            <div class="col-lg-3">
+                <div class="job-card p-4 sticky-top" style="top: 120px;">
+                    <h5 class="fw-bold mb-4 d-flex align-items-center">
+                        <i class="fas fa-sliders-h me-3 text-primary"></i> Filtrele
+                    </h5>
+                    
+                    <div class="mb-5">
+                        <label class="form-label fw-bold small text-uppercase text-muted opacity-80" style="letter-spacing: 1px;">Lokasyon</label>
+                        <div class="input-group mt-3 bg-light rounded-3 p-1">
+                            <span class="input-group-text bg-transparent border-0"><i class="fas fa-map-marker-alt text-primary"></i></span>
+                            <select name="location" class="form-select border-0 bg-transparent small fw-600 shadow-none">
+                                <option value="Tüm Türkiye" selected='@(ViewBag.Location == "Tüm Türkiye")'>Tüm Türkiye</option>
+                                <option value="İstanbul" selected='@(ViewBag.Location == "İstanbul")'>İstanbul</option>
+                                <option value="Ankara" selected='@(ViewBag.Location == "Ankara")'>Ankara</option>
+                                <option value="Uzaktan" selected='@(ViewBag.Location == "Uzaktan")'>Uzaktan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small text-uppercase text-muted opacity-80" style="letter-spacing: 1px;">Sıralama</label>
+                        <select name="sortOrder" class="form-select border-0 bg-light rounded-3 mt-3 small fw-600">
+                            <option value="newest" selected='@(ViewBag.CurrentSort == "newest")'>En Yeni İlanlar</option>
+                            <option value="highest_salary" selected='@(ViewBag.CurrentSort == "highest_salary")'>Yüksek Maaş</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 rounded-4 py-2 fw-bold small mb-3">FİLTRELERİ UYGULA</button>
+                    <a href="/Jobs" class="btn btn-outline-dark w-100 rounded-4 py-2 fw-bold small text-decoration-none text-center">TÜMÜNÜ TEMİZLE</a>
+                </div>
+            </div>
+</form>
+
+            <!-- MODERN JOB LIST -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <h5 class="mb-0 fw-bold">Sonuçlar (@Model.Count())</h5>
+                </div>
+
+                <div class="row g-4">
+                    @if (Model.Any())
+                    {
+                        @foreach (var job in Model)
+                        {
+                            <div class="col-12">
+                                <div class="job-card">
+                                    <div class="row align-items-center g-4">
+                                        <div class="col-auto">
+                                            <div class="company-logo-circle" style="width: 80px; height: 80px; border-radius: 22px; font-size: 2rem;">
+                                                @(job.Company?.Name?.Substring(0,1).ToUpper() ?? "?")
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start mb-3">
+                                                <div>
+                                                    <h4 class="fw-bold mb-1">@job.Title</h4>
+                                                    <div class="d-flex align-items-center gap-3 text-muted small">
+                                                        <span><i class="fas fa-building me-1 opacity-50"></i> @job.Company?.Name</span>
+                                                        <span><i class="fas fa-location-dot me-1 opacity-50"></i> @job.Location</span>
+                                                    </div>
+                                                </div>
+                                                <div class="text-md-end mt-2 mt-md-0">
+                                                    <div class="h5 fw-bold text-primary mb-0">@job.SalaryRange</div>
+                                                    <span class="small text-muted fw-500">Aylık Net</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4 border-top border-light">
+                                                <div class="d-flex gap-2">
+                                                    <span class="badge-premium" style="background: rgba(99,102,241,0.1); color: var(--primary);">@job.JobType?.Name</span>
+                                                    <span class="small text-muted ms-2 align-self-center"><i class="far fa-clock me-1"></i> @job.CreatedDate.ToShortDateString()</span>
+                                                </div>
+                                                <div class="d-flex gap-2 w-100 w-md-auto">
+                                                    <a href="/Jobs/Details/@job.Id" class="btn btn-light flex-grow-1 rounded-3 px-4 fw-bold small">İncele</a>
+                                                    <form action="/Jobs/Apply" method="post" class="flex-grow-1">
+                                                        <input type="hidden" name="jobId" value="@job.Id" />
+                                                        <button type="submit" class="btn btn-premium w-100 rounded-3 px-4 fw-bold small">BAŞVUR</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12 text-center py-5 job-card border-dashed">
+                            <div class="py-5">
+                                <i class="fas fa-search fa-4x text-muted mb-4 opacity-10"></i>
+                                <h4 class="fw-bold text-muted">Aramana uygun iş bulamadık</h4>
+                                <p class="text-muted">Farklı anahtar kelimeler kullanarak tekrar aramayı dene.</p>
+                                <a href="/Jobs" class="btn btn-outline-primary rounded-pill mt-3">Tüm İlanları Gör</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>

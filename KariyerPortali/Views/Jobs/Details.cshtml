@@ -1,0 +1,99 @@
+@model KariyerPortali.Models.JobListing
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 80px 0 60px; color: white;">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item"><a href="/" class="text-info text-decoration-none opacity-75">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="/Jobs" class="text-info text-decoration-none opacity-75">İş İlanları</a></li>
+                <li class="breadcrumb-item active text-white opacity-50" aria-current="page">@Model.Title</li>
+            </ol>
+        </nav>
+        
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; font-size: 2rem; border: 1px solid rgba(255,255,255,0.2);">
+                    @(Model.Company?.Name?.Substring(0,1).ToUpper() ?? "?")
+                </div>
+            </div>
+            <div class="col">
+                <h1 class="fw-900 mb-1">@Model.Title</h1>
+                <p class="lead mb-0 opacity-75">@Model.Company?.Name • <i class="fas fa-location-dot me-1"></i> @Model.Location</p>
+            </div>
+            <div class="col-lg-auto mt-4 mt-lg-0">
+                <form action="/Jobs/Apply" method="post">
+                    <input type="hidden" name="jobId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-info btn-lg px-5 py-3 fw-bold rounded-3">Şimdi Başvur</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <div class="modern-card p-5">
+                <h4 class="fw-bold mb-4">İş Tanımı</h4>
+                <div class="lh-lg text-muted mb-5">
+                    @Html.Raw(Model.Description?.Replace("\n", "<br/>"))
+                </div>
+
+                <hr class="my-5 opacity-5">
+
+                <h4 class="fw-bold mb-4">Şirket Hakkında</h4>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="me-3" style="width: 50px; height: 50px; background: var(--bg-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary);">
+                        @(Model.Company?.Name?.Substring(0,1).ToUpper() ?? "?")
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0">@Model.Company?.Name</h6>
+                        <a href="@Model.Company?.Website" target="_blank" class="small text-primary text-decoration-none">Web Sitesini Ziyaret Et <i class="fas fa-external-link-alt ms-1" style="font-size: 0.7rem;"></i></a>
+                    </div>
+                </div>
+                <p class="text-muted small">@Model.Company?.Description</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="modern-card p-4 mb-4">
+                <h5 class="fw-bold mb-4">Özet Bilgiler</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-center">
+                        <div class="me-3 text-primary" style="width: 20px;"><i class="fas fa-money-bill-wave"></i></div>
+                        <div>
+                            <div class="small text-muted text-uppercase fw-bold opacity-50" style="font-size: 0.7rem;">Maaş Aralığı</div>
+                            <div class="fw-bold">@Model.SalaryRange</div>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <div class="me-3 text-info" style="width: 20px;"><i class="fas fa-briefcase"></i></div>
+                        <div>
+                            <div class="small text-muted text-uppercase fw-bold opacity-50" style="font-size: 0.7rem;">Çalışma Şekli</div>
+                            <div class="fw-bold">@Model.JobType?.Name</div>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <div class="me-3 text-warning" style="width: 20px;"><i class="fas fa-calendar-alt"></i></div>
+                        <div>
+                            <div class="small text-muted text-uppercase fw-bold opacity-50" style="font-size: 0.7rem;">Yayınlanma Tarihi</div>
+                            <div class="fw-bold">@Model.CreatedDate.ToString("dd MMMM yyyy")</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="modern-card p-4 text-center">
+                <h6 class="fw-bold mb-3">Bu İlanı Paylaş</h6>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#" class="btn btn-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-linkedin-in text-primary"></i></a>
+                    <a href="#" class="btn btn-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fab fa-twitter text-info"></i></a>
+                    <a href="#" class="btn btn-light rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-link text-secondary"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
