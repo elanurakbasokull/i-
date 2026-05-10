@@ -116,5 +116,50 @@ namespace KariyerPortali.Controllers
             TempData["Success"] = "İlanınız başarıyla gönderildi, admin onayından sonra yayına alınacaktır.";
             return RedirectToAction(nameof(MyJobs));
         }
+
+        // --- İLAN DÜZENLEME VE SİLME ---
+        public async Task<IActionResult> EditJob(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            var company = await _context.Companies.FirstOrDefaultAsync(c => c.UserId == user!.Id);
+            
+            var job = await _context.JobListings.FirstOrDefaultAsync(j => j.Id == id && j.CompanyId == company!.Id);
+            if (job == null) return NotFound();
+
+            ViewBag.JobTypeId = await _context.JobTypes.ToListAsync();
+            return View(job);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditJob(JobListing job)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            var company = await _context.Companies.FirstOrDefaultAsync(c => c.UserId == user!.Id);
+
+            if (job.CompanyId != company!.Id) return Unauthorized();
+
+            job.IsApproved = false; // Editing requires re-approval
+            _context.Update(job);
+            await _context.SaveChangesAsync();
+            
+            TempData["Success"] = "İlan güncellendi ve tekrar onay sürecine alındı.";
+            return RedirectToAction(nameof(MyJobs));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteJob(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+            var company = await _context.Companies.FirstOrDefaultAsync(c => c.UserId == user!.Id);
+            
+            var job = await _context.JobListings.FirstOrDefaultAsync(j => j.Id == id && j.CompanyId == company!.Id);
+            if (job == null) return NotFound();
+
+            _context.JobListings.Remove(job);
+            await _context.SaveChangesAsync();
+            
+            TempData["Success"] = "İlan başarıyla silindi.";
+            return RedirectToAction(nameof(MyJobs));
+        }
     }
 }

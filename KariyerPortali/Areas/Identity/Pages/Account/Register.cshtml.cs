@@ -11,14 +11,17 @@ namespace KariyerPortali.Areas.Identity.Pages.Account
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly KariyerPortali.Data.ApplicationDbContext _context;
 
         public RegisterModel(UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            RoleManager<IdentityRole> roleManager)
+            RoleManager<IdentityRole> roleManager,
+            KariyerPortali.Data.ApplicationDbContext context)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
+            _context = context;
         }
 
         [BindProperty]
@@ -51,6 +54,10 @@ namespace KariyerPortali.Areas.Identity.Pages.Account
             [Display(Name = "Şifre Tekrar")]
             [Compare("Password", ErrorMessage = "Şifreler eşleşmiyor.")]
             public string ConfirmPassword { get; set; } = string.Empty;
+
+            [Required(ErrorMessage = "Kullanıcı tipi seçimi zorunludur.")]
+            [Display(Name = "Kullanıcı Tipi")]
+            public string UserType { get; set; } = "JobSeeker"; // JobSeeker or Company
         }
 
         public void OnGet(string? returnUrl = null)
@@ -69,13 +76,35 @@ namespace KariyerPortali.Areas.Identity.Pages.Account
                     Email = Input.Email,
                     FullName = Input.FullName,
                     City = Input.City,
+                    UserType = Input.UserType,
                     EmailConfirmed = true
                 };
 
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
                 {
-                    await _userManager.AddToRoleAsync(user, "User");
+                    string roleName = Input.UserType == "Company" ? "Company" : "User";
+                    
+                    // Create role if it doesn't exist
+                    if (!await _roleManager.RoleExistsAsync(roleName))
+                    {
+                        await _roleManager.CreateAsync(new IdentityRole(roleName));
+                    }
+
+                    await _userManager.AddToRoleAsync(user, roleName);
+
+                    // If it's a company, create a company profile
+                    if (Input.UserType == "Company")
+                    {
+                        var company = new Company
+                        {
+                            Name = Input.FullName, // Initially set company name to user's full name
+                            UserId = user.Id
+                        };
+                        _context.Companies.Add(company);
+                        await _context.SaveChangesAsync();
+                    }
+
                     await _signInManager.SignInAsync(user, isPersistent: false);
                     return LocalRedirect(returnUrl);
                 }

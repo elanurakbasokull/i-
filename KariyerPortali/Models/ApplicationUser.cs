@@ -6,5 +6,6 @@ namespace KariyerPortali.Models
     {
         public string? FullName { get; set; }
         public string? City { get; set; }
+        public string? UserType { get; set; } // "JobSeeker" or "Company"
     }
 }
